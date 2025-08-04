@@ -1,22 +1,10 @@
 import mongoose, { Schema, model } from "mongoose";
 
-// Define models
 export interface IUser {
   _id: mongoose.Types.ObjectId;
   name: string;
   email: string;
   username: string;
-}
-
-declare global {
-  namespace Express {
-    interface Request {
-      user: IUser;
-      auth: {
-        user: string;
-      };
-    }
-  }
 }
 
 const userSchema = new Schema<IUser>({
